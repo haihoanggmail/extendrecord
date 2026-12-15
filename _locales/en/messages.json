@@ -1,18 +1,21 @@
 {
    "AppDesc": {
-      "message": "Free Simple tool for high quality video capturing from Tab, Area of the page and full Screen, with Mic, Webcam and System audio"
+      "message": "High-quality offline screen & webcam recorder with live preview, annotations, and real-time audio mixer"
    },
    "AppName": {
       "message": "Screen Recorder"
    },
    "CameraSrc": {
-      "message": "Webcam or Camera"
+      "message": "Webcam / Camera"
+   },
+   "BothSrc": {
+      "message": "Screen + Webcam"
    },
    "Cancel": {
       "message": "Cancel"
    },
    "Countdown": {
-      "message": "Countdown before recording"
+      "message": "Countdown"
    },
    "GrantPerm": {
       "message": "Grant permission"
@@ -21,57 +24,60 @@
       "message": "Pause"
    },
    "PermCamDenied": {
-      "message": "Permission for camera denied."
+      "message": "Permission for camera denied. Please allow camera access in your browser settings."
    },
    "PermMicDenied": {
-      "message": "Permission for microphone denied."
+      "message": "Permission for microphone denied. Please allow microphone access in your browser settings."
    },
    "RateUs": {
-      "message": "Please rate us"
+      "message": "Rate us"
    },
    "RecordAnother": {
-      "message": "Make another recording"
+      "message": "New recording"
    },
    "RecordCamera": {
-      "message": "Record your camera"
+      "message": "Start Webcam Recording"
+   },
+   "RecordBoth": {
+      "message": "Record Screen + Webcam"
    },
    "RecordDrive": {
-      "message": "Record to your Google Drive™️"
+      "message": "Open Homepage"
    },
    "RecordQuality": {
-      "message": "Record Quality"
+      "message": "Format & Codec"
    },
    "RecordScreen": {
-      "message": "Record your screen"
+      "message": "Start Screen Recording"
    },
    "RecordSys": {
-      "message": "Record System Audio"
+      "message": "System Audio"
    },
    "RecordSysExpl": {
-      "message": "Record audio from your speakers. Check Audio option in the next dialog if you want to enable sound recording."
+      "message": "Capture audio from your tab or system. Remember to check \"Share audio\" in the browser picker."
    },
    "RecordVoice": {
-      "message": "Record voice"
+      "message": "Microphone (Voice)"
    },
    "RecordVoiceExpl": {
-      "message": "Record your voice using your microphone"
+      "message": "Record voice with echo cancellation, noise suppression, and live volume control"
    },
    "Resume": {
       "message": "Resume"
    },
    "SaveRecording": {
-      "message": "Save recording"
+      "message": "Download Video"
    },
    "ScreenSrcs": {
       "message": "Screen, Window or Tab"
    },
    "Share": {
-      "message": "Share our app"
+      "message": "Share app"
    },
    "StopRecording": {
       "message": "Stop recording"
    },
    "Tutorial": {
-      "message": "Show tutorial - how to use the app"
+      "message": "How to use"
    }
 }

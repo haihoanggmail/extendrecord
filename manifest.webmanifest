@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "Screen Recorder Studio",
+  "short_name": "Recorder",
+  "description": "Công cụ quay màn hình, webcam và âm thanh hoạt động ngoại tuyến với bảng vẽ ghi chú và trộn âm trực tiếp",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#1e40af",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

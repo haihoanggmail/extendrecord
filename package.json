@@ -1,0 +1,15 @@
+{
+  "name": "screen-recorder",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js sw.js js/PopupPage.js js/Services/RecordingService.js js/Services/AnnotationService.js js/Services/StorageService.js js/common/chrome-shim.js js/common/common.js js/common/link.js",
+    "lint": "node --check server.js sw.js js/PopupPage.js js/Services/RecordingService.js js/Services/AnnotationService.js js/Services/StorageService.js js/common/chrome-shim.js js/common/common.js js/common/link.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

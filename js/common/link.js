@@ -1,1 +1,19 @@
-"use strict";new class{constructor(){var e=chrome.runtime.getManifest(),t=chrome.runtime.id,r=e.update_url?.toLowerCase();const o=r&&r.includes("microsoft")?"https://microsoftedge.microsoft.com/addons/detail/"+t:`https://chrome.google.com/webstore/detail/${t}/reviews`;document.querySelectorAll(".lnk-rate").forEach(e=>e.setAttribute("href",o));r=document.querySelectorAll(".lnk-share");if(r.length){const s=e.homepage_url;if(!s)throw new Error("homepage_url is not set in manifest");r.forEach(e=>e.setAttribute("href",s))}}};
+import "./chrome-shim.js";
+
+const FEEDBACK_FORM_URL = "https://forms.gle/P28xcmNM42gV9fsb9";
+
+new class {
+  constructor() {
+    const manifest = chrome.runtime.getManifest();
+    document.querySelectorAll(".lnk-rate").forEach((el) => {
+      el.setAttribute("href", FEEDBACK_FORM_URL);
+      el.setAttribute("target", "_blank");
+      el.setAttribute("rel", "noopener noreferrer");
+    });
+
+    const shareLinks = document.querySelectorAll(".lnk-share");
+    if (shareLinks.length && manifest.homepage_url) {
+      shareLinks.forEach((el) => el.setAttribute("href", manifest.homepage_url));
+    }
+  }
+};

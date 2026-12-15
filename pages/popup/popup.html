@@ -1,155 +1,555 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi" data-theme="ocean-light">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Công cụ quay màn hình, webcam và âm thanh chất lượng cao, hoạt động ngoại tuyến với bảng vẽ ghi chú và trộn âm trực tiếp">
+    <meta name="theme-color" content="#1e40af" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Recorder" />
+
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="icon" type="image/png" href="/icons/icon-32.png" />
 
     <link rel="stylesheet" href="/libs/fontawesome/css/all.min.css" />
     <link rel="stylesheet" href="/css/common.css" />
-    <link rel="stylesheet" href="/libs/bootstrap.min.css">
-    <link rel="stylesheet" href="./popup.css" />
+    <link rel="stylesheet" href="/pages/popup/popup.css" />
 
-    <title data-loc="AppName"></title>
+    <title data-loc="AppName">Screen Recorder</title>
 </head>
 
-<body class="flex-n-grow">
-    <popup-page class="flex-n-grow">
-        <header class="page-header p-3 hstack gap-1">
-            <a class="main-logo" data-url="/">
-                <img src="/img/logo.svg" />
-            </a>
+<body>
+    <popup-page>
+        <!-- Zone 1-2-3 Clean Studio Header -->
+        <header class="studio-header">
+            <div class="studio-header-inner">
+                <a class="brand-link" data-url="/">
+                    <img src="/img/logo.svg" alt="Screen Recorder" />
+                </a>
 
-            <md-filled-icon-button data-url="/recorder" class="ms-auto" data-loc-attr="title"
-                data-loc-title="RecordDrive">
-                <md-icon><i class="fab fa-google-drive"></i></md-icon>
-            </md-filled-icon-button>
-            <md-filled-icon-button data-url="/tutorial" data-loc-attr="title" data-loc-title="Tutorial">
-                <md-icon><i class="fa-regular fa-circle-question"></i></md-icon>
-            </md-filled-icon-button>
+                <nav class="header-nav" aria-label="Điều hướng chính">
+                    <a class="header-nav-link" href="#studio-stage">Phòng quay</a>
+                    <button type="button" class="header-nav-link btn-open-offline">
+                        <i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i>
+                        Cài đặt Offline
+                    </button>
+                    <button type="button" class="header-nav-link btn-open-guide">
+                        <i class="fa-regular fa-circle-question" aria-hidden="true"></i>
+                        Hướng dẫn
+                    </button>
+                </nav>
+
+                <div class="header-actions">
+                    <div class="theme-select-wrap" title="Chọn giao diện màu">
+                        <i class="fa-solid fa-palette" aria-hidden="true"></i>
+                        <select class="theme-select" aria-label="Chọn chủ đề màu">
+                            <option value="ocean-light">Xanh dương & Trắng (Mặc định)</option>
+                            <option value="midnight-dark">Dark Mode (Xanh đêm)</option>
+                            <option value="graphite-dark">Dark Mode (Than chì)</option>
+                            <option value="emerald-light">Xanh ngọc & Trắng</option>
+                            <option value="indigo-light">Chàm & Trắng</option>
+                        </select>
+                    </div>
+                    <a class="btn-header-icon lnk-rate" href="https://forms.gle/P28xcmNM42gV9fsb9" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-regular fa-star" aria-hidden="true"></i>
+                        <span>Đánh giá ứng dụng</span>
+                    </a>
+                </div>
+            </div>
         </header>
 
-        <main class="flex-n-grow">
-            <md-tabs class="tabs-mode mb-3" data-step="1">
-                <md-primary-tab data-src="Screen">
-                    <i class="fa-solid fa-display" slot="icon"></i>
-                    <span data-loc="ScreenSrcs"></span>
-                </md-primary-tab>
-
-                <md-primary-tab data-src="Camera">
-                    <i class="fa-solid fa-camera" slot="icon"></i>
-                    <span data-loc="CameraSrc"></span>
-                </md-primary-tab>
-            </md-tabs>
-
-            <div class="container-fluid vstack gap-3">
-                <div class="vstack gap-3" data-step="1">
-                    <label class="md-card p-3 hstack gap-3">
-                        <md-elevation></md-elevation>
-
-                        <md-switch class="chk-mic"></md-switch>
-                        <div>
-                            <p class="mb-1">
-                                <i class="fa-solid fa-microphone"></i>
-                                <span data-loc="RecordVoice"></span>
-                            </p>
-                            <p class="mb-1">
-                                <span data-loc="RecordVoiceExpl"></span>
-                            </p>
-                        </div>
-                    </label>
-
-                    <label class="pnl-sys-sound md-card p-3 hstack gap-3">
-                        <md-elevation></md-elevation>
-
-                        <md-switch class="chk-sys" selected disabled></md-switch>
-                        <div>
-                            <p class="mb-1">
-                                <i class="fa-solid fa-volume-high"></i>
-                                <span data-loc="RecordSys"></span>
-                            </p>
-                            <p class="mb-0">
-                                <span data-loc="RecordSysExpl"></span>
-                            </p>
-                        </div>
-                    </label>
-
-                    <div class="row mt-3">
-                        <md-outlined-text-field data-loc-attr="label" data-loc-label="Countdown" type="number"
-                            suffix-text="s" value="3" class="txt-countdown text-end col-4" min="0" step="1">
-                            <i class="fa-regular fa-clock" slot="leading-icon"></i>
-                        </md-outlined-text-field>
-                        <md-outlined-select class="cbo-quality col-8" data-loc-attr="label"
-                            data-loc-label="RecordQuality">
-                            <i class="fa-regular fa-image" slot="leading-icon"></i>
-                        </md-outlined-select>
+        <main class="studio-main">
+            <!-- Crash / Interrupted Session Recovery Banner -->
+            <div class="recovery-banner d-none" role="alert">
+                <div class="recovery-info">
+                    <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                    <div>
+                        <strong>Phát hiện bản ghi bị gián đoạn chưa lưu</strong>
+                        <div class="recovery-meta" style="font-size: 0.8rem; color: var(--app-text-muted);"></div>
                     </div>
-
-                    <md-fab variant="primary" size="large" class="btn-record w-100" data-loc-attr="label"
-                        data-loc-label="RecordDesktop">
-                        <i slot="icon" class="fa-solid fa-record-vinyl"></i>
-                    </md-fab>
                 </div>
-
-                <div class="vstack gap-3 align-items-end" data-step="2">
-                    <div class="fs-1 lbl-timer text-center w-100">
-                        00:00:00
-                    </div>
-
-                    <div class="mt-auto"></div>
-
-                    <md-fab class="btn-pause" data-loc-attr="title" data-loc-title="Pause">
-                        <i class="fa-solid fa-pause" slot="icon"></i>
-                    </md-fab>
-
-                    <md-fab class="btn-resume" data-loc-attr="title" data-loc-title="Resume">
-                        <i class="fa-solid fa-forward-step" slot="icon"></i>
-                    </md-fab>
-
-                    <md-fab variant="primary" size="large" class="btn-stop" data-loc-attr="label"
-                        data-loc-label="StopRecording">
-                        <i slot="icon" class="fa-solid fa-stop"></i>
-                    </md-fab>
+                <div class="recovery-actions">
+                    <button type="button" class="btn-secondary-app btn-discard-recovery">Bỏ qua</button>
+                    <button type="button" class="btn-primary-app btn-restore-recovery" style="width: auto; padding: 0.55rem 1rem;">
+                        <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+                        Khôi phục video
+                    </button>
                 </div>
-
-                <div data-step="3" class="vstack align-items-end gap-5">
-                    <div class="mt-auto"></div>
-
-                    <md-elevated-button class="btn-reload">
-                        <i class="fa-solid fa-rotate-right"></i>
-                        <span data-loc="RecordAnother"></span>
-                    </md-elevated-button>
-
-                    <md-fab variant="tertiary" size="large" class="btn-save" data-loc-attr="title" data-loc-title="SaveRecording">
-                        <i slot="icon" class="fa-solid fa-download"></i>
-                    </md-fab>
-                </div>
-
-                <md-divider></md-divider>
-
-                <md-elevated-button class="lnk-rate" target="_blank">
-                    <i class="fa-regular fa-star"></i>
-                    <span data-loc="RateUs"></span>
-                </md-elevated-button>
             </div>
+
+            <!-- 2-Column Studio Grid -->
+            <div id="studio-stage" class="studio-grid">
+                <!-- Left Stage: Live Preview + Annotation Canvas + Playback Review -->
+                <section class="studio-card stage-panel">
+                    <div class="stage-header">
+                        <h1 class="stage-title">
+                            <i class="fa-solid fa-video" aria-hidden="true"></i>
+                            <span class="lbl-stage-heading">Xem trước trực tiếp</span>
+                        </h1>
+                        <div class="stage-meta tabular-nums">
+                            <span class="lbl-stage-meta">Sẵn sàng quay ngoại tuyến</span>
+                        </div>
+                    </div>
+
+                    <div class="stage-viewport">
+                        <video class="stage-video d-none" autoplay muted playsinline></video>
+                        <video class="stage-playback d-none" controls playsinline></video>
+                        <canvas class="stage-annotation-canvas"></canvas>
+
+                        <div class="stage-empty">
+                            <i class="fa-solid fa-display" aria-hidden="true"></i>
+                            <p class="lbl-stage-empty">
+                                Chọn nguồn quay bên phải. Khi chọn Webcam hoặc Màn hình + Webcam, khung hình xem trước sẽ hiển thị ngay tại đây.
+                            </p>
+                        </div>
+
+                        <div class="countdown-overlay d-none">
+                            <div class="countdown-number tabular-nums">3</div>
+                            <div>Chuẩn bị ghi hình...</div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Annotation Toolbar (works before & during recording) -->
+                    <div class="annotation-toolbar">
+                        <div class="tool-group">
+                            <button type="button" class="tool-btn btn-toggle-annotate" title="Bật/tắt chế độ vẽ ghi chú">
+                                <i class="fa-solid fa-pen-nib" aria-hidden="true"></i>
+                                <span>Ghi chú (Annotation)</span>
+                            </button>
+                            <button type="button" class="tool-btn active" data-tool="pen" title="Bút vẽ">
+                                <i class="fa-solid fa-pen" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" class="tool-btn" data-tool="highlighter" title="Bút dạ quang">
+                                <i class="fa-solid fa-highlighter" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" class="tool-btn" data-tool="arrow" title="Mũi tên">
+                                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" class="tool-btn" data-tool="rect" title="Hình chữ nhật">
+                                <i class="fa-regular fa-square" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" class="tool-btn" data-tool="eraser" title="Tẩy">
+                                <i class="fa-solid fa-eraser" aria-hidden="true"></i>
+                            </button>
+                        </div>
+
+                        <div class="tool-group">
+                            <button type="button" class="color-swatch active" data-color="#2563eb" style="background:#2563eb" aria-label="Xanh dương"></button>
+                            <button type="button" class="color-swatch" data-color="#ef4444" style="background:#ef4444" aria-label="Đỏ"></button>
+                            <button type="button" class="color-swatch" data-color="#10b981" style="background:#10b981" aria-label="Xanh lá"></button>
+                            <button type="button" class="color-swatch" data-color="#f59e0b" style="background:#f59e0b" aria-label="Vàng"></button>
+                            <button type="button" class="color-swatch" data-color="#ffffff" style="background:#ffffff" aria-label="Trắng"></button>
+
+                            <select class="app-select sel-stroke-width" style="width:auto; padding:0.3rem 0.5rem;" aria-label="Độ dày nét vẽ">
+                                <option value="3">Mảnh</option>
+                                <option value="6" selected>Vừa</option>
+                                <option value="11">Dày</option>
+                            </select>
+
+                            <button type="button" class="tool-btn btn-undo-annotate" title="Hoàn tác">
+                                <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" class="tool-btn btn-clear-annotate" title="Xóa toàn bộ ghi chú">
+                                <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Right Control Sidebar -->
+                <aside class="studio-card control-panel">
+                    <!-- Step 1: Setup -->
+                    <div data-step="1" style="display:flex; flex-direction:column; gap:1rem;">
+                        <div class="source-tabs" role="tablist" aria-label="Nguồn quay">
+                            <button type="button" class="source-tab active" data-src="display" role="tab" aria-selected="true">
+                                <i class="fa-solid fa-display" aria-hidden="true"></i>
+                                <span>Màn hình</span>
+                            </button>
+                            <button type="button" class="source-tab" data-src="user" role="tab" aria-selected="false">
+                                <i class="fa-solid fa-camera" aria-hidden="true"></i>
+                                <span>Webcam</span>
+                            </button>
+                            <button type="button" class="source-tab" data-src="pip" role="tab" aria-selected="false">
+                                <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                                <span>Màn hình + Cam</span>
+                            </button>
+                        </div>
+
+                        <!-- Camera & PiP Options (shown when Webcam or Screen+Cam active) -->
+                        <div class="control-section pnl-camera-options d-none">
+                            <p class="section-label">Thiết bị & Bố cục Webcam</p>
+                            <div class="field-group">
+                                <label for="sel-camera">Chọn Camera</label>
+                                <select id="sel-camera" class="app-select sel-camera"></select>
+                            </div>
+                            <div class="field-row pnl-pip-options d-none">
+                                <div class="field-group">
+                                    <label for="sel-pip-corner">Vị trí góc Cam</label>
+                                    <select id="sel-pip-corner" class="app-select sel-pip-corner">
+                                        <option value="bottom-right" selected>Dưới phải</option>
+                                        <option value="bottom-left">Dưới trái</option>
+                                        <option value="top-right">Trên phải</option>
+                                        <option value="top-left">Trên trái</option>
+                                    </select>
+                                </div>
+                                <div class="field-group">
+                                    <label for="sel-pip-shape">Kiểu khung Cam</label>
+                                    <select id="sel-pip-shape" class="app-select sel-pip-shape">
+                                        <option value="rounded" selected>Bo góc (16:9)</option>
+                                        <option value="circle">Hình tròn</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Audio Setup (Step 1) -->
+                        <div class="control-section">
+                            <p class="section-label">Cấu hình Âm thanh</p>
+
+                            <div class="audio-box">
+                                <div class="audio-box-head">
+                                    <div class="audio-title-wrap">
+                                        <i class="fa-solid fa-microphone" aria-hidden="true"></i>
+                                        <span data-loc="RecordVoice">Micrô (Giọng nói)</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" class="chk-mic" />
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <p class="audio-desc" data-loc="RecordVoiceExpl">Thu âm giọng nói từ micrô với lọc ồn và chỉnh âm lượng trực tiếp</p>
+
+                                <div class="pnl-mic-details d-none" style="display:flex; flex-direction:column; gap:0.5rem;">
+                                    <select class="app-select sel-mic" aria-label="Chọn Micrô"></select>
+                                    <label class="checkbox-inline">
+                                        <input type="checkbox" class="chk-noise" checked />
+                                        <span>Bật khử nhiễu & chống vọng âm</span>
+                                    </label>
+                                    <div class="audio-slider-row">
+                                        <button type="button" class="btn-mute btn-mute-mic" title="Tắt/Bật tiếng Mic">
+                                            <i class="fa-solid fa-microphone" aria-hidden="true"></i>
+                                        </button>
+                                        <input type="range" class="rng-mic-vol" min="0" max="200" value="100" aria-label="Âm lượng Mic" />
+                                        <span class="vol-value tabular-nums lbl-mic-vol">100%</span>
+                                    </div>
+                                    <div class="vu-meter" aria-hidden="true">
+                                        <div class="vu-fill vu-mic-setup"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="audio-box pnl-sys-sound">
+                                <div class="audio-box-head">
+                                    <div class="audio-title-wrap">
+                                        <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+                                        <span data-loc="RecordSys">Âm thanh hệ thống</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" class="chk-sys" checked />
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <p class="audio-desc" data-loc="RecordSysExpl">Thu âm thanh từ tab hoặc hệ thống. Nhớ tích "Chia sẻ âm thanh" ở hộp thoại tiếp theo.</p>
+                                <div class="audio-slider-row">
+                                    <button type="button" class="btn-mute btn-mute-sys" title="Tắt/Bật âm thanh hệ thống">
+                                        <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+                                    </button>
+                                    <input type="range" class="rng-sys-vol" min="0" max="200" value="100" aria-label="Âm lượng hệ thống" />
+                                    <span class="vol-value tabular-nums lbl-sys-vol">100%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Format, Quality, Countdown -->
+                        <div class="control-section">
+                            <p class="section-label">Chất lượng & Đếm ngược</p>
+                            <div class="field-row">
+                                <div class="field-group">
+                                    <label for="txt-countdown" data-loc="Countdown">Đếm ngược (giây)</label>
+                                    <input id="txt-countdown" type="number" class="app-input txt-countdown tabular-nums" min="0" max="15" step="1" value="3" />
+                                </div>
+                                <div class="field-group">
+                                    <label for="sel-bitrate">Độ nét video</label>
+                                    <select id="sel-bitrate" class="app-select sel-bitrate">
+                                        <option value="2500000">Tiêu chuẩn (2.5 Mbps)</option>
+                                        <option value="5000000" selected>Cao HD (5 Mbps)</option>
+                                        <option value="8000000">Siêu nét (8 Mbps)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="field-group">
+                                <label for="cbo-quality" data-loc="RecordQuality">Định dạng & Codec</label>
+                                <select id="cbo-quality" class="app-select cbo-quality"></select>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn-primary-app btn-record">
+                            <i class="fa-solid fa-circle-dot" aria-hidden="true"></i>
+                            <span class="lbl-btn-record">Bắt đầu quay màn hình</span>
+                        </button>
+                    </div>
+
+                    <!-- Step 2: Live Recording Mixer & Controls -->
+                    <div data-step="2" class="d-none" style="display:flex; flex-direction:column; gap:1rem;">
+                        <div class="live-timer-box">
+                            <div>
+                                <div style="font-size:0.78rem; color:var(--app-text-muted); font-weight:600;">Đang ghi hình (Lưu tự động mỗi 1s)</div>
+                                <div class="lbl-timer tabular-nums">00:00:00</div>
+                            </div>
+                            <i class="fa-solid fa-record-vinyl fa-spin" style="font-size:1.5rem; color:var(--app-danger);" aria-hidden="true"></i>
+                        </div>
+
+                        <div class="audio-notice d-none lbl-sys-audio-warning">
+                            Không nhận được âm thanh hệ thống từ cửa sổ bạn chọn. Nếu muốn thu âm máy tính, hãy chọn Tab hoặc Toàn màn hình và tích "Chia sẻ âm thanh".
+                        </div>
+
+                        <!-- Real-time Volume Mixer during recording -->
+                        <div class="control-section" style="padding-top:0; border-top:none;">
+                            <p class="section-label">Điều chỉnh âm lượng trực tiếp</p>
+
+                            <div class="audio-box">
+                                <div class="audio-box-head">
+                                    <div class="audio-title-wrap">
+                                        <i class="fa-solid fa-microphone" aria-hidden="true"></i>
+                                        <span>Micrô</span>
+                                    </div>
+                                    <span class="vol-value tabular-nums lbl-live-mic-vol">100%</span>
+                                </div>
+                                <div class="audio-slider-row">
+                                    <button type="button" class="btn-mute btn-live-mute-mic" title="Tắt/Bật tiếng Mic">
+                                        <i class="fa-solid fa-microphone" aria-hidden="true"></i>
+                                    </button>
+                                    <input type="range" class="rng-live-mic-vol" min="0" max="200" value="100" aria-label="Âm lượng Mic khi quay" />
+                                </div>
+                                <div class="vu-meter" aria-hidden="true">
+                                    <div class="vu-fill vu-mic-live"></div>
+                                </div>
+                            </div>
+
+                            <div class="audio-box">
+                                <div class="audio-box-head">
+                                    <div class="audio-title-wrap">
+                                        <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+                                        <span>Âm thanh hệ thống</span>
+                                    </div>
+                                    <span class="vol-value tabular-nums lbl-live-sys-vol">100%</span>
+                                </div>
+                                <div class="audio-slider-row">
+                                    <button type="button" class="btn-mute btn-live-mute-sys" title="Tắt/Bật âm thanh hệ thống">
+                                        <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+                                    </button>
+                                    <input type="range" class="rng-live-sys-vol" min="0" max="200" value="100" aria-label="Âm lượng hệ thống khi quay" />
+                                </div>
+                                <div class="vu-meter" aria-hidden="true">
+                                    <div class="vu-fill vu-sys-live"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live PiP position tweak during recording -->
+                        <div class="control-section pnl-live-pip d-none">
+                            <p class="section-label">Đổi vị trí Webcam khi đang quay</p>
+                            <div class="field-row">
+                                <select class="app-select sel-live-pip-corner" aria-label="Vị trí góc Cam">
+                                    <option value="bottom-right">Dưới phải</option>
+                                    <option value="bottom-left">Dưới trái</option>
+                                    <option value="top-right">Trên phải</option>
+                                    <option value="top-left">Trên trái</option>
+                                </select>
+                                <select class="app-select sel-live-pip-shape" aria-label="Kiểu khung Cam">
+                                    <option value="rounded">Bo góc</option>
+                                    <option value="circle">Hình tròn</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="recording-controls-row">
+                            <button type="button" class="btn-secondary-app btn-pause">
+                                <i class="fa-solid fa-pause" aria-hidden="true"></i>
+                                <span data-loc="Pause">Tạm dừng</span>
+                            </button>
+                            <button type="button" class="btn-secondary-app btn-resume d-none">
+                                <i class="fa-solid fa-play" aria-hidden="true"></i>
+                                <span data-loc="Resume">Tiếp tục</span>
+                            </button>
+                            <button type="button" class="btn-primary-app btn-danger-app btn-stop">
+                                <i class="fa-solid fa-stop" aria-hidden="true"></i>
+                                <span data-loc="StopRecording">Dừng quay</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Playback Review & Save -->
+                    <div data-step="3" class="d-none" style="display:flex; flex-direction:column; gap:1rem;">
+                        <div class="live-timer-box">
+                            <div>
+                                <div style="font-size:0.85rem; font-weight:600; color:var(--app-success);">
+                                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                                    Hoàn tất & Đã sao lưu ngoại tuyến
+                                </div>
+                                <div class="lbl-result-meta tabular-nums" style="font-size:0.82rem; color:var(--app-text-muted); margin-top:0.25rem;">
+                                    00:00:00 · 0 MB
+                                </div>
+                            </div>
+                        </div>
+
+                        <p style="margin:0; font-size:0.85rem; color:var(--app-text-muted); line-height:1.5;">
+                            Bạn có thể xem lại hình ảnh và kiểm tra âm thanh trực tiếp ở khung phát bên trái trước khi tải xuống máy.
+                        </p>
+
+                        <button type="button" class="btn-primary-app btn-save">
+                            <i class="fa-solid fa-download" aria-hidden="true"></i>
+                            <span class="lbl-btn-save">Tải video xuống</span>
+                        </button>
+
+                        <button type="button" class="btn-secondary-app btn-reload" style="width:100%;">
+                            <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+                            <span data-loc="RecordAnother">Quay bản mới</span>
+                        </button>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Offline Saved Recordings Library -->
+            <section id="saved-library" class="studio-card library-panel">
+                <div class="library-header">
+                    <h2>Thư viện bản ghi ngoại tuyến (Lưu an toàn trên trình duyệt)</h2>
+                    <span class="lbl-library-count tabular-nums" style="font-size:0.82rem; color:var(--app-text-muted);">0 bản ghi</span>
+                </div>
+                <div class="recordings-list"></div>
+                <p class="lbl-library-empty" style="margin:0; font-size:0.85rem; color:var(--app-text-muted);">
+                    Chưa có bản ghi nào. Mọi video sau khi quay sẽ được lưu tự động tại đây để tránh mất dữ liệu khi rớt mạng.
+                </p>
+            </section>
         </main>
 
+        <!-- Offline Install & Library Cache Dialog -->
+        <dialog class="studio-dialog diag-offline">
+            <div class="studio-dialog-head">
+                <h2>
+                    <i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i>
+                    Cài đặt Offline (Dùng không cần Internet)
+                </h2>
+                <button type="button" class="btn-close-dialog" data-close-dialog="diag-offline" aria-label="Đóng">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="studio-dialog-body">
+                <p style="margin:0;">
+                    Tải sẵn toàn bộ thư viện giao diện, bộ giải mã và công cụ quay về bộ nhớ trình duyệt để bạn có thể mở lại và quay video bình thường ngay cả khi mất mạng hoàn toàn.
+                </p>
+
+                <div class="offline-status-box lbl-offline-status">
+                    Đang kiểm tra trạng thái bộ nhớ đệm ngoại tuyến...
+                </div>
+
+                <div class="guide-step">
+                    <span class="guide-step-num">1</span>
+                    <div>
+                        <strong>Tải thư viện Offline vào trình duyệt</strong>
+                        <span>Bấm nút "Tải thư viện Offline ngay" bên dưới để lưu toàn bộ mã nguồn, icon và font chữ về máy.</span>
+                    </div>
+                </div>
+
+                <div class="guide-step">
+                    <span class="guide-step-num">2</span>
+                    <div>
+                        <strong>Cài làm ứng dụng trên máy (tùy chọn)</strong>
+                        <span class="lbl-pwa-hint">Bấm "Cài lên màn hình" (hoặc biểu tượng Cài đặt trên thanh địa chỉ Chrome/Edge; trên iPhone chọn Chia sẻ → Thêm vào MH chính) để mở như phần mềm riêng.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="studio-dialog-foot">
+                <button type="button" class="btn-secondary-app btn-install-pwa d-none">
+                    <i class="fa-solid fa-desktop" aria-hidden="true"></i>
+                    Cài lên màn hình (PWA)
+                </button>
+                <button type="button" class="btn-primary-app btn-cache-offline" style="width:auto; padding:0.65rem 1.15rem;">
+                    <i class="fa-solid fa-download" aria-hidden="true"></i>
+                    <span class="lbl-btn-cache-offline">Tải thư viện Offline ngay</span>
+                </button>
+            </div>
+        </dialog>
+
+        <!-- Simple User Guide Dialog -->
+        <dialog class="studio-dialog diag-guide">
+            <div class="studio-dialog-head">
+                <h2>
+                    <i class="fa-regular fa-circle-question" aria-hidden="true"></i>
+                    Hướng dẫn sử dụng nhanh
+                </h2>
+                <button type="button" class="btn-close-dialog" data-close-dialog="diag-guide" aria-label="Đóng">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="studio-dialog-body">
+                <div class="guide-step">
+                    <span class="guide-step-num">1</span>
+                    <div>
+                        <strong>Chọn thứ bạn muốn quay</strong>
+                        <span>Chọn <b>Màn hình</b> (quay màn hình/cửa sổ/tab web), <b>Webcam</b> (quay camera có khung xem trước), hoặc <b>Màn hình + Cam</b> (ghép camera ở góc màn hình).</span>
+                    </div>
+                </div>
+
+                <div class="guide-step">
+                    <span class="guide-step-num">2</span>
+                    <div>
+                        <strong>Bật âm thanh (nếu muốn thu tiếng)</strong>
+                        <span>Bật công tắc <b>Micrô</b> để thu giọng nói. Nếu muốn thu tiếng nhạc/video từ máy tính, hãy bật <b>Âm thanh hệ thống</b> và nhớ tích vào ô <b>"Chia sẻ âm thanh"</b> khi trình duyệt hỏi chọn màn hình.</span>
+                    </div>
+                </div>
+
+                <div class="guide-step">
+                    <span class="guide-step-num">3</span>
+                    <div>
+                        <strong>Bấm "Bắt đầu quay" & Ghi chú trực tiếp</strong>
+                        <span>Khi đang quay, bạn có thể bấm <b>Ghi chú (Annotation)</b> để vẽ mũi tên, khoanh vùng lên video, hoặc kéo thanh trượt để tăng/giảm âm lượng Mic và Hệ thống ngay lập tức.</span>
+                    </div>
+                </div>
+
+                <div class="guide-step">
+                    <span class="guide-step-num">4</span>
+                    <div>
+                        <strong>Xem lại & Tải video về máy</strong>
+                        <span>Bấm <b>Dừng quay</b>, xem lại video ngay bên khung trái để chắc chắn có đủ hình và tiếng, rồi bấm <b>Tải video xuống</b>. Video cũng được tự lưu tạm bên dưới để không mất khi rớt mạng.</span>
+                    </div>
+                </div>
+
+                <div class="offline-status-box">
+                    <strong>Mẹo khắc phục nhanh:</strong>
+                    <ul style="margin:0.35rem 0 0 1.1rem; padding:0;">
+                        <li><b>Xem lại không có tiếng máy tính?</b> Lúc chọn cửa sổ quay, hãy chọn <i>Tab trình duyệt</i> hoặc <i>Toàn màn hình</i> và tích ô <i>Chia sẻ âm thanh</i>.</li>
+                        <li><b>Muốn dùng khi không có mạng?</b> Bấm <i>Cài đặt Offline</i> ở thanh trên cùng để tải sẵn thư viện về máy.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="studio-dialog-foot">
+                <button type="button" class="btn-primary-app" data-close-dialog="diag-guide" style="width:auto; padding:0.6rem 1.2rem;">
+                    Đã hiểu, bắt đầu dùng
+                </button>
+            </div>
+        </dialog>
+
+        <!-- Permission Dialog -->
         <md-dialog class="diag-perm">
             <form id="frm-perm" slot="content" method="dialog">
-                <div class="text-center">
-                    <p class="fs-1">
-                        <i class="fa-solid fa-microphone-slash"></i>
+                <div style="text-align:center; padding: 0.5rem;">
+                    <p style="font-size:2rem; margin:0 0 0.75rem 0; color:var(--app-danger);">
+                        <i class="fa-solid fa-microphone-slash" aria-hidden="true"></i>
                     </p>
-
-                    <span class="lbl-perm-text" data-loc="PermMicDenied"></span>
+                    <span class="lbl-perm-text"></span>
                 </div>
             </form>
             <div slot="actions">
                 <md-text-button form="frm-perm" value="">
-                    <span data-loc="Cancel"></span>
+                    <span data-loc="Cancel">Hủy</span>
                 </md-text-button>
                 <md-filled-button form="frm-perm" class="btn-grant-mic-perm" value="grant">
-                    <span data-loc="GrantPerm"></span>
+                    <span data-loc="GrantPerm">Cấp quyền</span>
                 </md-filled-button>
             </div>
         </md-dialog>

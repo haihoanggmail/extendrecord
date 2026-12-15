@@ -1,77 +1,83 @@
 {
    "AppDesc": {
-      "message": "Free Simple tool for high quality video capturing from Tab, Area of the page and full Screen, with Mic, Webcam and System audio"
+      "message": "Công cụ quay màn hình, webcam và âm thanh chất lượng cao, hoạt động ngoại tuyến với bảng vẽ ghi chú và trộn âm trực tiếp"
    },
    "AppName": {
       "message": "Screen Recorder"
    },
    "CameraSrc": {
-      "message": "Webcam hoặc máy ảnh"
+      "message": "Webcam / Máy ảnh"
+   },
+   "BothSrc": {
+      "message": "Màn hình + Webcam"
    },
    "Cancel": {
       "message": "Hủy"
    },
    "Countdown": {
-      "message": "Đếm ngược trước khi ghi"
+      "message": "Đếm ngược"
    },
    "GrantPerm": {
-      "message": "Cấp phép"
+      "message": "Cấp quyền"
    },
    "Pause": {
-      "message": "Tạm ngừng"
+      "message": "Tạm dừng"
    },
    "PermCamDenied": {
-      "message": "Quyền cho máy ảnh bị từ chối."
+      "message": "Quyền truy cập máy ảnh bị từ chối. Vui lòng cấp quyền camera trong cài đặt trình duyệt."
    },
    "PermMicDenied": {
-      "message": "Quyền sử dụng micrô bị từ chối."
+      "message": "Quyền sử dụng micrô bị từ chối. Vui lòng cấp quyền micrô trong cài đặt trình duyệt."
    },
    "RateUs": {
-      "message": "Vui lòng đánh giá chúng tôi"
+      "message": "Đánh giá ứng dụng"
    },
    "RecordAnother": {
-      "message": "Thực hiện một bản ghi âm khác"
+      "message": "Quay bản mới"
    },
    "RecordCamera": {
-      "message": "Ghi lại máy ảnh của bạn"
+      "message": "Bắt đầu quay Webcam"
+   },
+   "RecordBoth": {
+      "message": "Quay Màn hình + Webcam"
    },
    "RecordDrive": {
-      "message": "Ghi vào Google Drive™️ của bạn"
+      "message": "Mở trang chủ"
    },
    "RecordQuality": {
-      "message": "Ghi lại chất lượng"
+      "message": "Định dạng & Codec"
    },
    "RecordScreen": {
-      "message": "Ghi lại màn hình của bạn"
+      "message": "Bắt đầu quay màn hình"
    },
    "RecordSys": {
-      "message": "Ghi lại âm thanh hệ thống"
+      "message": "Âm thanh hệ thống"
    },
    "RecordSysExpl": {
-      "message": "Ghi lại âm thanh từ loa của bạn. Chọn tùy chọn Audio trong hộp thoại tiếp theo nếu bạn muốn bật ghi âm."
+      "message": "Thu âm thanh từ tab hoặc hệ thống. Hãy tích chọn \"Chia sẻ âm thanh\" trong hộp thoại trình duyệt khi chọn màn hình."
    },
    "RecordVoice": {
-      "message": "Ghi âm giọng nói"
+      "message": "Micrô (Giọng nói)"
    },
    "RecordVoiceExpl": {
-      "message": "Ghi lại giọng nói của bạn bằng micrô"
+      "message": "Thu âm giọng nói từ micrô với lọc ồn và chỉnh âm lượng trực tiếp"
    },
    "Resume": {
-      "message": "Sơ yếu lý lịch"
+      "message": "Tiếp tục"
    },
    "SaveRecording": {
-      "message": "Lưu bản ghi"
+      "message": "Tải video xuống"
    },
    "ScreenSrcs": {
-      "message": "Màn hình, Cửa sổ hoặc Tab"
+      "message": "Màn hình / Cửa sổ / Tab"
    },
    "Share": {
-      "message": "Chia sẻ ứng dụng của chúng tôi"
+      "message": "Chia sẻ ứng dụng"
    },
    "StopRecording": {
-      "message": "Dừng ghi"
+      "message": "Dừng quay"
    },
    "Tutorial": {
-      "message": "Hiển thị hướng dẫn - cách sử dụng ứng dụng"
+      "message": "Hướng dẫn sử dụng"
    }
 }
